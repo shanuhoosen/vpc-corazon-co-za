@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c1a19">
+<title>Design Corazon | Architecture, interiors & project management</title>
+<link rel="icon" href="https://www.google.com/s2/favicons?domain=corazon.co.za&sz=64">
+<meta name="claude:search" content="Website redesign preview for Design Corazon, an architecture and interior design studio. Visitors see services, featured houses and healthcare conversions, the director, and three office contacts. Warm charcoal and heart red with line-drawn architectural illustrations.">
+<meta name="description" content="Design Corazon (DC Architects) has delivered passionate, creative and involved architectural services since 2009: architecture, interior design, restoration, project management, turnkey projects, space planning and change of use. Offices in Lonehill, Meyerton and Auckland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { primary:{DEFAULT:'#b3262f',50:'#fcefef',100:'#f8d9da',200:'#f0b0b4',300:'#e47f86',400:'#d14f58',500:'#b3262f',600:'#951f27',700:'#771a20',800:'#5a1418',900:'#3d0e10'}, char:{DEFAULT:'#1c1a19',900:'#121110',800:'#1c1a19',700:'#2a2725',600:'#3b3735'}, sand:'#f4efe8', stone:'#e6ddd1' },
+  fontFamily: { display: ['Playfair Display','system-ui','sans-serif'], sans: ['Inter','system-ui','sans-serif'] }
+} } }
+</script>
+<style>
+  body { font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+  h1,h2,h3,h4,.font-display { font-family:'Playfair Display',system-ui,sans-serif; letter-spacing:-.015em; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(40px) } to { opacity:1; transform:none } }
+  .fade-up { animation:fadeUp .9s cubic-bezier(.22,1,.36,1) both }
+  .d1 { animation-delay:.1s } .d2 { animation-delay:.25s } .d3 { animation-delay:.4s } .d4 { animation-delay:.55s }
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1) }
+  .reveal.in { opacity:1; transform:none }
+  .r2 { transition-delay:.1s } .r3 { transition-delay:.2s } .r4 { transition-delay:.3s }
+  .glass { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px) }
+  .hero-bg { background-size:cover; background-position:center; background-attachment:fixed }
+  @media (max-width:768px) { .hero-bg { background-attachment:scroll } }
+  .lift { transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s }
+  .lift:hover { transform:translateY(-6px); box-shadow:0 24px 48px -20px rgba(0,0,0,.25) }
+  .lift:hover .ico { transform:scale(1.08) rotate(-3deg) }
+  .ico { transition:transform .35s }
+  .btn { transition:transform .2s, box-shadow .2s, background-color .2s }
+  .btn:hover { transform:translateY(-2px) }
+  #nav { transition:background-color .3s, padding .3s, box-shadow .3s }
+  #nav.scrolled { box-shadow:0 8px 30px -12px rgba(0,0,0,.35); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px) }
+  .nav-link { position:relative; font-weight:500; font-size:.95rem; opacity:.88 }
+  .nav-link:hover { opacity:1 }
+  .nav-link::after { content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0; background:currentColor; transition:width .3s }
+  .nav-link:hover::after { width:100% }
+  input,textarea,select { font-size:16px }
+  :focus-visible { outline:3px solid #b3262f; outline-offset:2px }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important } .reveal { opacity:1; transform:none } }
+
+  .draw path { stroke-dasharray:1200; stroke-dashoffset:1200; animation:draw 3.2s .4s cubic-bezier(.45,0,.2,1) forwards }
+  @keyframes draw { to { stroke-dashoffset:0 } }
+  .blueprint { background-color:#1c1a19; background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:32px 32px }
+  .gal { scroll-snap-type:x mandatory } .gal > * { scroll-snap-align:start }
+
+  .hero-bg { background-image:url('./assets/k-stairs.jpg') }
+  .hero-ov { background:linear-gradient(100deg,rgba(18,17,16,.96) 0%,rgba(28,26,25,.88) 50%,rgba(28,26,25,.6) 100%) }
+
+
+  /* --- house rules --- */
+  .hero-bg,.parallax-band { background-attachment:scroll!important; background-size:cover; background-position:center; will-change:transform }
+  .hero-bg { top:-18%!important; bottom:-18%!important }
+  .parallax-band { top:-30%!important; bottom:-30%!important }
+  .hero-fade { height:110px; pointer-events:none; background:linear-gradient(to bottom,transparent,#f4efe8) }
+  .scroll-cue { width:26px; height:42px; border:2px solid rgba(255,255,255,.6); border-radius:14px; display:flex; justify-content:center; padding-top:7px }
+  .scroll-cue span { width:4px; height:8px; border-radius:2px; background:#fff; animation:cue 1.8s infinite }
+  @keyframes cue { 0%{transform:translateY(0);opacity:1} 80%{transform:translateY(14px);opacity:0} 100%{opacity:0} }
+  .section-badge { display:inline-flex; align-items:center; gap:.5rem; background:color-mix(in srgb,#b3262f 10%,#fff); color:color-mix(in srgb,#b3262f 75%,#000); border:1px solid color-mix(in srgb,#b3262f 28%,#fff); font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:.42rem 1rem; border-radius:50px }
+  .text-white .section-badge, .on-dark .section-badge { background:color-mix(in srgb,#e47f86 14%,transparent); color:#e47f86; border-color:color-mix(in srgb,#e47f86 35%,transparent) }
+  .accent-divider { width:48px; height:3px; border-radius:4px; margin-top:1.25rem; background:linear-gradient(90deg,#b3262f,#d14f58) }
+  .text-center .accent-divider { margin-inline:auto }
+  .btn-glow { box-shadow:0 4px 20px color-mix(in srgb,#b3262f 40%,transparent) }
+  #to-top { position:fixed; right:24px; bottom:148px; z-index:999; width:44px; height:44px; border-radius:50%; background:#1c1a19; color:#fff; display:grid; place-items:center; opacity:0; pointer-events:none; transform:translateY(12px); transition:opacity .3s, transform .3s; box-shadow:0 6px 20px rgba(0,0,0,.25) }
+  #to-top.show { opacity:1; pointer-events:auto; transform:none }
+  #wa-float { position:fixed; left:20px; bottom:20px; width:56px; height:56px; border-radius:50%; background:#25D366; color:#fff; display:grid; place-items:center; font-size:28px; z-index:998; box-shadow:0 4px 20px rgba(37,211,102,.45); transition:transform .25s }
+  #wa-float:hover { transform:translateY(-3px) scale(1.04) }
+  #chatbot-btn { position:fixed; bottom:20px; right:20px; width:60px; height:60px; border-radius:50%; display:grid; place-items:center; background:#1c1a19; color:#fff; border:2px solid #b3262f; font-size:24px; z-index:1000; box-shadow:0 4px 18px rgba(0,0,0,.3); transition:transform .3s }
+  #chatbot-btn:hover { transform:scale(1.08) }
+  #chatbot-label { position:fixed; bottom:90px; right:20px; background:#b3262f; color:#fff; font-weight:700; font-size:13px; padding:8px 16px; border-radius:20px; cursor:pointer; z-index:1000; box-shadow:0 4px 14px rgba(0,0,0,.25) }
+  #chatbot-window { position:fixed; bottom:94px; right:12px; width:min(360px,calc(100vw - 24px)); max-height:min(500px,calc(100dvh - 130px)); background:#fff; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,.2); z-index:1001; display:none; flex-direction:column; overflow:hidden; border:1px solid #e2e8f0; color:#334155; font-size:14px }
+  #chatbot-window.open { display:flex }
+  #chat-header { background:#1c1a19; color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center }
+  #chat-messages { flex:1; overflow-y:auto; padding:14px; min-height:160px }
+  .chat-msg { max-width:85%; padding:10px 14px; border-radius:14px; margin-bottom:8px; line-height:1.5 }
+  .chat-bot { background:#f1f5f9; border-bottom-left-radius:4px }
+  .chat-user { background:#b3262f; color:#fff; margin-left:auto; border-bottom-right-radius:4px }
+  .chat-bot a { color:#b3262f; text-decoration:underline }
+  #chat-quick { border-top:1px solid #f1f5f9; padding:8px 12px; display:flex; flex-wrap:wrap; gap:6px }
+  .chat-chip { padding:6px 11px; border:1px solid #e2e8f0; border-radius:20px; font-size:12px; background:#fff }
+  .chat-chip:hover { background:#b3262f; color:#fff; border-color:#b3262f }
+  #chat-input-row { display:flex; border-top:1px solid #e2e8f0 }
+  #chat-input { flex:1; border:0; padding:12px 14px; outline:none; color:#0f172a }
+  #chat-send { background:#b3262f; color:#fff; padding:0 18px }
+  body.chat-open #to-top, body.chat-open #chatbot-label { visibility:hidden }
+  .on-brand { color:#fff!important }
+  .hp { position:absolute!important; left:-9999px!important; width:1px; height:1px; overflow:hidden }
+
+  .dash-flow, .flow-dash { animation:dashmove 1.4s linear infinite }
+  .flow-dash { stroke-dasharray:6 8 }
+  @keyframes dashmove { to { stroke-dashoffset:-14 } }
+  .spin-slow { animation:spin 80s linear infinite } @keyframes spin { to { transform:rotate(360deg) } }
+  .pulse-ring { animation:pring 2.8s infinite }
+  @keyframes pring { 0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)} 70%{box-shadow:0 0 0 18px rgba(255,255,255,0)} 100%{box-shadow:0 0 0 0 rgba(255,255,255,0)} }
+  .hex { clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%) }
+  @media (min-width:768px) { .flow-grid { grid-template-columns:var(--cols) } }
+  .flow-grid > div { color:inherit }
+</style>
+</head>
+<body class="bg-sand text-char-800">
+
+<header id="nav" class="fixed inset-x-0 top-0 z-50 py-5 text-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Design Corazon home"><svg viewBox="0 0 40 40" class="w-10 h-10" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#b3262f"/><path d="M20 30s-9-5.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-9 12-9 12z" fill="none" stroke="#fff" stroke-width="2"/><path d="M11 30h18" stroke="#fff" stroke-width="2"/></svg><span class="leading-tight"><span class="block font-display font-semibold text-xl">Design Corazon</span><span class="block text-[11px] text-white/60">DC Architects</span></span></a>
+    <nav class="hidden lg:flex items-center gap-8"><a href="#about" class="nav-link">About</a><a href="#services" class="nav-link">Services</a><a href="#projects" class="nav-link">Projects</a><a href="#contact" class="nav-link">Contact</a></nav>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="btn hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm bg-primary-500 hover:bg-primary-600 text-white">Start a project</a>
+      <button id="menuBtn" class="lg:hidden w-11 h-11 rounded-full grid place-items-center glass" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="lg:hidden hidden px-6 pb-6 pt-2 bg-char-900/95 text-white"><a href="#about" class="block py-3 text-lg border-b border-white/10">About</a><a href="#services" class="block py-3 text-lg border-b border-white/10">Services</a><a href="#projects" class="block py-3 text-lg border-b border-white/10">Projects</a><a href="#contact" class="block py-3 text-lg border-b border-white/10">Contact</a>
+    <a href="#contact" class="mt-5 inline-flex px-6 py-3 rounded-full font-semibold bg-primary-500 hover:bg-primary-600 text-white">Start a project</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="relative min-h-[100svh] flex items-center overflow-hidden bg-char-900 text-white">
+  <div class="absolute inset-x-0 hero-bg" data-parallax></div><div class="absolute inset-0 hero-ov"></div><div class="absolute inset-0 blueprint" style="background-color:transparent"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-32 pb-20 w-full grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="fade-up d1 text-primary-300 font-medium">Architecture · Interiors · Project management</p>
+      <h1 class="fade-up d2 mt-6 font-display text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.04]">Designed with <em class="text-primary-400">heart</em>, built with intent.</h1>
+      <p class="fade-up d3 mt-7 text-lg sm:text-xl text-white/75 max-w-xl leading-relaxed">Passionate, creative and involved architectural services since 2009. Every project is handled individually, within its budget and its schedule.</p>
+      <div class="fade-up d4 mt-10 flex flex-wrap gap-4"><a href="#projects" class="btn px-7 py-4 rounded-full bg-primary-500 hover:bg-primary-600 font-semibold">See our work</a><a href="#contact" class="btn px-7 py-4 rounded-full glass font-semibold">Talk to an architect</a></div>
+    </div>
+    <div class="fade-up d3 text-white/80"><svg viewBox="0 0 520 340" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="draw w-full h-auto" aria-hidden="true">
+  <path d="M10 300H510"/><path d="M40 300V150L170 70l130 80v150"/><path d="M300 300V180h190v120"/><path d="M290 180h210"/>
+  <path d="M80 300v-80h60v80"/><path d="M190 190h70v60h-70zM225 190v60M190 220h70"/><path d="M330 210h60v50h-60zM410 210h60v50h-60z"/>
+  <path d="M170 70V40h24v44"/><path d="M60 300c0-20 10-30 10-30s10 10 10 30M470 300c0-26 14-40 14-40s14 14 14 40" opacity=".6"/>
+  <path d="M10 320h500M40 314v12M300 314v12M490 314v12" opacity=".5"/>
+</svg></div>
+  </div>
+<div class="hero-fade absolute bottom-0 inset-x-0"></div><a href="#about" class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 hidden sm:block" aria-label="Scroll down"><span class="scroll-cue"><span></span></span></a>
+</section>
+
+<section id="about" class="py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-[1fr_1.2fr] gap-14 items-center">
+    <div class="reveal"><img src="./assets/k-stairs.jpg" alt="Modern architecture with a stair rising to the sky" class="rounded-[2rem] w-full aspect-[4/5] object-cover"></div>
+    <div class="reveal r2">
+      <div class="section-badge"><i class="fa-solid fa-compass-drafting text-[11px]"></i>About the studio</div>
+      <h2 class="mt-3 font-display text-4xl lg:text-5xl font-semibold leading-tight"><em>Corazón</em> means heart.</h2><div class="accent-divider"></div>
+      <p class="mt-6 text-lg text-char-800/75 leading-relaxed">The name brings together creativity and heart with deliberate, careful planning. That's how we work: personally involved from the first conversation to the final finish.</p>
+      <p class="mt-4 text-lg text-char-800/75 leading-relaxed">Design Corazon is directed by <strong class="text-char-800">Edlyn Natalie Thomas</strong>. The studio's name was co-founded with Hector Iglesias, and today we work from Lonehill, Meyerton and Auckland.</p>
+      <div class="mt-10 grid grid-cols-3 gap-4 border-t border-char-800/15 pt-8">
+        <div><p class="font-display text-4xl text-primary-600">2009</p><p class="text-sm text-char-800/60 mt-1">established</p></div>
+        <div><p class="font-display text-4xl text-primary-600">3</p><p class="text-sm text-char-800/60 mt-1">offices</p></div>
+        <div><p class="font-display text-4xl text-primary-600">7</p><p class="text-sm text-char-800/60 mt-1">services</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-24 lg:py-32 bg-char-900 text-white"><div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+  <div class="reveal"><div class="section-badge"><i class="fa-solid fa-heart text-[11px]"></i>Head and heart</div>
+      <h2 class="mt-3 font-display text-4xl lg:text-5xl font-semibold leading-tight">One studio, every stage of the building</h2><div class="accent-divider"></div><p class="mt-6 text-lg text-white/70">Design, interiors and management under one roof means fewer hand-offs and a building that stays true to the idea.</p>
+  <div class="mt-10"><div class="grid grid-cols-2 lg:grid-cols-3 gap-8"><div class="reveal r1 text-center"><div class="relative w-36 h-36 sm:w-40 sm:h-40 mx-auto"><svg viewBox="0 0 100 100" class="w-full h-full -rotate-90"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle class="ring-val" cx="50" cy="50" r="45" fill="none" stroke="url(#ringgrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/></svg><div class="absolute inset-0 grid place-items-center"><span class="font-display text-3xl sm:text-4xl font-bold text-white">2009</span></div></div><p class="mt-4 font-semibold text-white/70">established</p></div><div class="reveal r2 text-center"><div class="relative w-36 h-36 sm:w-40 sm:h-40 mx-auto"><svg viewBox="0 0 100 100" class="w-full h-full -rotate-90"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle class="ring-val" cx="50" cy="50" r="45" fill="none" stroke="url(#ringgrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/></svg><div class="absolute inset-0 grid place-items-center"><span class="font-display text-3xl sm:text-4xl font-bold text-white">3</span></div></div><p class="mt-4 font-semibold text-white/70">offices</p></div><div class="reveal r3 text-center"><div class="relative w-36 h-36 sm:w-40 sm:h-40 mx-auto"><svg viewBox="0 0 100 100" class="w-full h-full -rotate-90"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle class="ring-val" cx="50" cy="50" r="45" fill="none" stroke="url(#ringgrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/></svg><div class="absolute inset-0 grid place-items-center"><span class="font-display text-3xl sm:text-4xl font-bold text-white">7</span></div></div><p class="mt-4 font-semibold text-white/70">services</p></div></div></div></div>
+  <div class="reveal r2"><div class="relative w-full max-w-[520px] mx-auto aspect-square graphic">
+  <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full " aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".35"/>
+    <g stroke="rgba(255,255,255,.35)" stroke-width=".45" stroke-dasharray="1.6 1.6" class="dash-flow"><line x1="50" y1="50" x2="50.00" y2="12.00"/><line x1="50" y1="50" x2="79.71" y2="26.31"/><line x1="50" y1="50" x2="87.05" y2="58.46"/><line x1="50" y1="50" x2="66.49" y2="84.24"/><line x1="50" y1="50" x2="33.51" y2="84.24"/><line x1="50" y1="50" x2="12.95" y2="58.46"/><line x1="50" y1="50" x2="20.29" y2="26.31"/></g></svg>
+  <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[34%] aspect-square rounded-full bg-primary-500 grid place-items-center text-center p-3 shadow-2xl pulse-ring"><i class="fa-solid fa-heart text-white text-[clamp(22px,6vw,40px)]"></i></div>
+  <div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-[28%]" style="left:50.00%;top:12.00%"><span class="rounded-full w-[clamp(44px,11vw,64px)] h-[clamp(44px,11vw,64px)] grid place-items-center border bg-white/10 border-white/25 text-white text-[clamp(16px,3.4vw,22px)]"><i class="fa-solid fa-building text-primary-500"></i></span><span class="mt-1.5 text-[clamp(10px,2.6vw,13px)] font-semibold leading-tight text-white/85">Architecture</span></div><div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-[28%]" style="left:79.71%;top:26.31%"><span class="rounded-full w-[clamp(44px,11vw,64px)] h-[clamp(44px,11vw,64px)] grid place-items-center border bg-white/10 border-white/25 text-white text-[clamp(16px,3.4vw,22px)]"><i class="fa-solid fa-couch text-primary-500"></i></span><span class="mt-1.5 text-[clamp(10px,2.6vw,13px)] font-semibold leading-tight text-white/85">Interiors</span></div><div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-[28%]" style="left:87.05%;top:58.46%"><span class="rounded-full w-[clamp(44px,11vw,64px)] h-[clamp(44px,11vw,64px)] grid place-items-center border bg-white/10 border-white/25 text-white text-[clamp(16px,3.4vw,22px)]"><i class="fa-solid fa-landmark text-primary-500"></i></span><span class="mt-1.5 text-[clamp(10px,2.6vw,13px)] font-semibold leading-tight text-white/85">Restoration</span></div><div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-[28%]" style="left:66.49%;top:84.24%"><span class="rounded-full w-[clamp(44px,11vw,64px)] h-[clamp(44px,11vw,64px)] grid place-items-center border bg-white/10 border-white/25 text-white text-[clamp(16px,3.4vw,22px)]"><i class="fa-solid fa-list-check text-primary-500"></i></span><span class="mt-1.5 text-[clamp(10px,2.6vw,13px)] font-semibold leading-tight text-white/85">Project mgmt</span></div><div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-[28%]" style="left:33.51%;top:84.24%"><span class="rounded-full w-[clamp(44px,11vw,64px)] h-[clamp(44px,11vw,64px)] grid place-items-center border bg-white/10 border-white/25 text-white text-[clamp(16px,3.4vw,22px)]"><i class="fa-solid fa-key text-primary-500"></i></span><span class="mt-1.5 text-[clamp(10px,2.6vw,13px)] font-semibold leading-tight text-white/85">Turnkey</span></div><div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-[28%]" style="left:12.95%;top:58.46%"><span class="rounded-full w-[clamp(44px,11vw,64px)] h-[clamp(44px,11vw,64px)] grid place-items-center border bg-white/10 border-white/25 text-white text-[clamp(16px,3.4vw,22px)]"><i class="fa-solid fa-ruler-combined text-primary-500"></i></span><span class="mt-1.5 text-[clamp(10px,2.6vw,13px)] font-semibold leading-tight text-white/85">Space planning</span></div><div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-[28%]" style="left:20.29%;top:26.31%"><span class="rounded-full w-[clamp(44px,11vw,64px)] h-[clamp(44px,11vw,64px)] grid place-items-center border bg-white/10 border-white/25 text-white text-[clamp(16px,3.4vw,22px)]"><i class="fa-solid fa-arrows-rotate text-primary-500"></i></span><span class="mt-1.5 text-[clamp(10px,2.6vw,13px)] font-semibold leading-tight text-white/85">Change of use</span></div>
+</div></div>
+</div></section>
+<section id="services" class="py-24 lg:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="reveal max-w-2xl"><div class="section-badge"><i class="fa-solid fa-compass-drafting text-[11px]"></i>Services</div>
+      <h2 class="mt-3 font-display text-4xl lg:text-5xl font-semibold leading-tight">From first sketch to handing over the keys</h2><div class="accent-divider"></div></div>
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-stone rounded-3xl overflow-hidden border border-stone">
+      <article class="reveal bg-white p-8 group"><i class="ico fa-solid fa-building text-2xl text-primary-500"></i><h3 class="mt-5 font-display text-2xl font-semibold">Architectural services</h3><p class="mt-3 text-char-800/70">Residential, commercial and institutional buildings, designed around how you'll use them.</p></article><article class="reveal bg-white p-8 group"><i class="ico fa-solid fa-couch text-2xl text-primary-500"></i><h3 class="mt-5 font-display text-2xl font-semibold">Interior décor & design</h3><p class="mt-3 text-char-800/70">Interiors that carry the architecture through to finishes, furniture and light.</p></article><article class="reveal bg-white p-8 group"><i class="ico fa-solid fa-landmark text-2xl text-primary-500"></i><h3 class="mt-5 font-display text-2xl font-semibold">Restoration & refurbishment</h3><p class="mt-3 text-char-800/70">Sensitive work on existing buildings that keeps their character and extends their life.</p></article><article class="reveal bg-white p-8 group"><i class="ico fa-solid fa-list-check text-2xl text-primary-500"></i><h3 class="mt-5 font-display text-2xl font-semibold">Project management</h3><p class="mt-3 text-char-800/70">We stay involved on site so the build matches the design, the budget and the programme.</p></article><article class="reveal bg-white p-8 group"><i class="ico fa-solid fa-key text-2xl text-primary-500"></i><h3 class="mt-5 font-display text-2xl font-semibold">Turnkey services</h3><p class="mt-3 text-char-800/70">One appointment from first sketch to handing over the keys.</p></article><article class="reveal bg-white p-8 group"><i class="ico fa-solid fa-ruler-combined text-2xl text-primary-500"></i><h3 class="mt-5 font-display text-2xl font-semibold">Space management & planning</h3><p class="mt-3 text-char-800/70">Layouts that make every square metre work harder.</p></article><article class="reveal bg-white p-8 group"><i class="ico fa-solid fa-arrows-rotate text-2xl text-primary-500"></i><h3 class="mt-5 font-display text-2xl font-semibold">Change of use</h3><p class="mt-3 text-char-800/70">Converting buildings for new purposes, including office blocks and industrial buildings to healthcare.</p></article>
+      <a href="#contact" class="reveal bg-primary-500 text-white p-8 flex flex-col justify-between hover:bg-primary-600"><span class="font-display text-2xl font-semibold">Have a site or a building in mind?</span><span class="mt-6 font-semibold">Let's talk <i class="fa-solid fa-arrow-right ml-1"></i></span></a>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="py-24 lg:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="max-w-2xl"><div class="section-badge"><i class="fa-solid fa-route text-[11px]"></i>How it works</div>
+      <h2 class="mt-3 font-display text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">How a project comes together</h2><div class="accent-divider"></div></div>
+    <ol class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6"><li class="reveal r1 relative rounded-3xl bg-white border border-slate-200 p-7 lift"><span class="ico w-14 h-14 rounded-2xl bg-primary-500 on-brand grid place-items-center text-xl"><i class="fa-solid fa-comments"></i></span><span class="absolute top-6 right-7 font-display text-5xl font-bold text-slate-100">1</span><h3 class="mt-6 font-display text-xl font-bold text-slate-900">Brief</h3><p class="mt-2 text-slate-600">We listen to how you live or work, and what you can spend.</p></li><li class="reveal r2 relative rounded-3xl bg-white border border-slate-200 p-7 lift"><span class="ico w-14 h-14 rounded-2xl bg-primary-500 on-brand grid place-items-center text-xl"><i class="fa-solid fa-pen-ruler"></i></span><span class="absolute top-6 right-7 font-display text-5xl font-bold text-slate-100">2</span><h3 class="mt-6 font-display text-xl font-bold text-slate-900">Design</h3><p class="mt-2 text-slate-600">Concepts, 3D views and detailed drawings.</p></li><li class="reveal r3 relative rounded-3xl bg-white border border-slate-200 p-7 lift"><span class="ico w-14 h-14 rounded-2xl bg-primary-500 on-brand grid place-items-center text-xl"><i class="fa-solid fa-file-signature"></i></span><span class="absolute top-6 right-7 font-display text-5xl font-bold text-slate-100">3</span><h3 class="mt-6 font-display text-xl font-bold text-slate-900">Approvals</h3><p class="mt-2 text-slate-600">Plans prepared and submitted for approval.</p></li><li class="reveal r4 relative rounded-3xl bg-white border border-slate-200 p-7 lift"><span class="ico w-14 h-14 rounded-2xl bg-primary-500 on-brand grid place-items-center text-xl"><i class="fa-solid fa-key"></i></span><span class="absolute top-6 right-7 font-display text-5xl font-bold text-slate-100">4</span><h3 class="mt-6 font-display text-xl font-bold text-slate-900">Build & hand over</h3><p class="mt-2 text-slate-600">Project managed on site through to the keys.</p></li></ol>
+  </div>
+</section><section class="relative py-28 lg:py-40 overflow-hidden text-white bg-slate-900">
+  <div class="parallax-band absolute inset-0" style="background-image:url('./assets/k-stairs.jpg')"></div>
+  <div class="absolute inset-0" style="background:linear-gradient(90deg,rgba(8,10,14,.88),rgba(8,10,14,.55))"></div>
+  <div class="relative max-w-4xl mx-auto px-5 lg:px-8 text-center reveal">
+    <p class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">Designed with heart, built with intent</p>
+    <p class="mt-5 text-lg text-white/80 max-w-2xl mx-auto">Every project handled individually, within its budget and its schedule.</p><a href="#contact" class="btn btn-glow mt-8 inline-flex px-8 py-4 rounded-full bg-primary-500 hover:bg-primary-400 on-brand font-semibold">Start a project</a>
+  </div>
+</section>
+<section id="projects" class="py-24 lg:py-32 bg-char-800 text-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="reveal flex flex-wrap items-end justify-between gap-6"><div><div class="section-badge"><i class="fa-solid fa-compass-drafting text-[11px]"></i>Selected projects</div>
+      <h2 class="mt-3 font-display text-4xl lg:text-5xl font-semibold">Homes with a story</h2><div class="accent-divider"></div></div></div>
+    <div class="gal mt-12 flex gap-5 overflow-x-auto pb-4" id="renders">
+      <img src="https://www.corazon.co.za/wp-content/uploads/2018/11/3D-View-12.jpg" alt="3D architectural render by Design Corazon" loading="lazy" class="h-72 lg:h-96 w-auto rounded-2xl object-cover flex-none" onerror="const p=this.parentElement;this.remove();if(!p.querySelector(&quot;img&quot;))p.remove()"><img src="https://www.corazon.co.za/wp-content/uploads/2018/11/3D-View-7-Rev2.jpg" alt="3D architectural render by Design Corazon" loading="lazy" class="h-72 lg:h-96 w-auto rounded-2xl object-cover flex-none" onerror="const p=this.parentElement;this.remove();if(!p.querySelector(&quot;img&quot;))p.remove()"><img src="https://www.corazon.co.za/wp-content/uploads/2018/11/3D-View-2.jpg" alt="3D architectural render by Design Corazon" loading="lazy" class="h-72 lg:h-96 w-auto rounded-2xl object-cover flex-none" onerror="const p=this.parentElement;this.remove();if(!p.querySelector(&quot;img&quot;))p.remove()"><img src="https://www.corazon.co.za/wp-content/uploads/2018/11/3D-View-9-1.jpg" alt="3D architectural render by Design Corazon" loading="lazy" class="h-72 lg:h-96 w-auto rounded-2xl object-cover flex-none" onerror="const p=this.parentElement;this.remove();if(!p.querySelector(&quot;img&quot;))p.remove()"><img src="https://www.corazon.co.za/wp-content/uploads/2018/11/3D-View-10-2.jpg" alt="3D architectural render by Design Corazon" loading="lazy" class="h-72 lg:h-96 w-auto rounded-2xl object-cover flex-none" onerror="const p=this.parentElement;this.remove();if(!p.querySelector(&quot;img&quot;))p.remove()"><img src="https://www.corazon.co.za/wp-content/uploads/2018/11/3D-View-3.jpg" alt="3D architectural render by Design Corazon" loading="lazy" class="h-72 lg:h-96 w-auto rounded-2xl object-cover flex-none" onerror="const p=this.parentElement;this.remove();if(!p.querySelector(&quot;img&quot;))p.remove()">
+    </div>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="reveal r1 lift rounded-3xl bg-char-700 p-7 border border-white/10"><div class="text-white/50 h-24 overflow-hidden"><svg viewBox="0 0 520 340" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full" aria-hidden="true">
+  <path d="M10 300H510"/><path d="M40 300V150L170 70l130 80v150"/><path d="M300 300V180h190v120"/><path d="M290 180h210"/>
+  <path d="M80 300v-80h60v80"/><path d="M190 190h70v60h-70zM225 190v60M190 220h70"/><path d="M330 210h60v50h-60zM410 210h60v50h-60z"/>
+  <path d="M170 70V40h24v44"/><path d="M60 300c0-20 10-30 10-30s10 10 10 30M470 300c0-26 14-40 14-40s14 14 14 40" opacity=".6"/>
+  <path d="M10 320h500M40 314v12M300 314v12M490 314v12" opacity=".5"/>
+</svg></div><h3 class="mt-6 font-display text-2xl font-semibold">House Subramanien</h3><p class="mt-2 text-white/60"><i class="fa-solid fa-location-dot mr-2 text-primary-400"></i>Waterfall Village Estate, Gauteng</p></article><article class="reveal r2 lift rounded-3xl bg-char-700 p-7 border border-white/10"><div class="text-white/50 h-24 overflow-hidden"><svg viewBox="0 0 520 340" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full" aria-hidden="true">
+  <path d="M10 300H510"/><path d="M40 300V150L170 70l130 80v150"/><path d="M300 300V180h190v120"/><path d="M290 180h210"/>
+  <path d="M80 300v-80h60v80"/><path d="M190 190h70v60h-70zM225 190v60M190 220h70"/><path d="M330 210h60v50h-60zM410 210h60v50h-60z"/>
+  <path d="M170 70V40h24v44"/><path d="M60 300c0-20 10-30 10-30s10 10 10 30M470 300c0-26 14-40 14-40s14 14 14 40" opacity=".6"/>
+  <path d="M10 320h500M40 314v12M300 314v12M490 314v12" opacity=".5"/>
+</svg></div><h3 class="mt-6 font-display text-2xl font-semibold">House Isseri</h3><p class="mt-2 text-white/60"><i class="fa-solid fa-location-dot mr-2 text-primary-400"></i>Umhlanga, KwaZulu-Natal</p></article><article class="reveal r3 lift rounded-3xl bg-char-700 p-7 border border-white/10"><div class="text-white/50 h-24 overflow-hidden"><svg viewBox="0 0 520 340" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full" aria-hidden="true">
+  <path d="M10 300H510"/><path d="M40 300V150L170 70l130 80v150"/><path d="M300 300V180h190v120"/><path d="M290 180h210"/>
+  <path d="M80 300v-80h60v80"/><path d="M190 190h70v60h-70zM225 190v60M190 220h70"/><path d="M330 210h60v50h-60zM410 210h60v50h-60z"/>
+  <path d="M170 70V40h24v44"/><path d="M60 300c0-20 10-30 10-30s10 10 10 30M470 300c0-26 14-40 14-40s14 14 14 40" opacity=".6"/>
+  <path d="M10 320h500M40 314v12M300 314v12M490 314v12" opacity=".5"/>
+</svg></div><h3 class="mt-6 font-display text-2xl font-semibold">House deBeer</h3><p class="mt-2 text-white/60"><i class="fa-solid fa-location-dot mr-2 text-primary-400"></i>Serengeti Golf Estate</p></article><article class="reveal r4 lift rounded-3xl bg-char-700 p-7 border border-white/10"><div class="text-white/50 h-24 overflow-hidden"><svg viewBox="0 0 520 340" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full" aria-hidden="true">
+  <path d="M10 300H510"/><path d="M40 300V150L170 70l130 80v150"/><path d="M300 300V180h190v120"/><path d="M290 180h210"/>
+  <path d="M80 300v-80h60v80"/><path d="M190 190h70v60h-70zM225 190v60M190 220h70"/><path d="M330 210h60v50h-60zM410 210h60v50h-60z"/>
+  <path d="M170 70V40h24v44"/><path d="M60 300c0-20 10-30 10-30s10 10 10 30M470 300c0-26 14-40 14-40s14 14 14 40" opacity=".6"/>
+  <path d="M10 320h500M40 314v12M300 314v12M490 314v12" opacity=".5"/>
+</svg></div><h3 class="mt-6 font-display text-2xl font-semibold">House Lesiba</h3><p class="mt-2 text-white/60"><i class="fa-solid fa-location-dot mr-2 text-primary-400"></i>Linden, Gauteng</p></article>
+    </div>
+    <div class="reveal mt-6 rounded-3xl bg-primary-500 p-8 lg:p-10 grid lg:grid-cols-[auto_1fr] gap-6 items-center">
+      <i class="fa-solid fa-hospital text-4xl"></i>
+      <p class="text-lg lg:text-xl">Beyond homes, we've converted office blocks, day clinics and industrial buildings into sub-acute hospitals for Circle Health Care.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-24 lg:py-32 bg-slate-50">
+  <div class="max-w-3xl mx-auto px-5 lg:px-8 text-center">
+    <div class="section-badge"><i class="fa-solid fa-circle-question text-[11px]"></i>FAQ</div>
+      <h2 class="mt-3 font-display text-4xl lg:text-5xl font-bold text-slate-900">Frequently asked questions</h2><div class="accent-divider"></div>
+  </div>
+  <div class="max-w-3xl mx-auto px-5 lg:px-8 mt-12 space-y-3"><details class="reveal faq group rounded-2xl bg-white border border-slate-200 px-6 py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg font-semibold text-slate-900">What does Design Corazon do?<i class="fa-solid fa-chevron-down text-primary-600 transition-transform duration-300 group-open:rotate-180"></i></summary><p class="mt-3 text-slate-600 leading-relaxed">Architecture, interior décor & design, restoration and refurbishment, project management, turnkey projects, space planning and change of use.</p></details><details class="reveal faq group rounded-2xl bg-white border border-slate-200 px-6 py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg font-semibold text-slate-900">Do you manage the build as well as the design?<i class="fa-solid fa-chevron-down text-primary-600 transition-transform duration-300 group-open:rotate-180"></i></summary><p class="mt-3 text-slate-600 leading-relaxed">Yes. We offer project management and turnkey services, staying involved from first sketch to handover.</p></details><details class="reveal faq group rounded-2xl bg-white border border-slate-200 px-6 py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg font-semibold text-slate-900">Do you work on commercial and healthcare buildings?<i class="fa-solid fa-chevron-down text-primary-600 transition-transform duration-300 group-open:rotate-180"></i></summary><p class="mt-3 text-slate-600 leading-relaxed">Yes. Alongside homes, we've converted office blocks, day clinics and industrial buildings into sub-acute hospitals for Circle Health Care.</p></details><details class="reveal faq group rounded-2xl bg-white border border-slate-200 px-6 py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg font-semibold text-slate-900">Where do you work?<i class="fa-solid fa-chevron-down text-primary-600 transition-transform duration-300 group-open:rotate-180"></i></summary><p class="mt-3 text-slate-600 leading-relaxed">From our head office in Lonehill, Johannesburg, plus offices in Meyerton and Auckland, New Zealand.</p></details><details class="reveal faq group rounded-2xl bg-white border border-slate-200 px-6 py-5"><summary class="flex justify-between items-center gap-4 cursor-pointer font-display text-lg font-semibold text-slate-900">How do I start a project?<i class="fa-solid fa-chevron-down text-primary-600 transition-transform duration-300 group-open:rotate-180"></i></summary><p class="mt-3 text-slate-600 leading-relaxed">Call 084 251 2627, WhatsApp us or email edlyn@corazon.co.za with a few details about your site and what you'd like to build.</p></details></div>
+</section><section id="booking" class="relative py-20 overflow-hidden bg-primary-500 on-brand">
+  <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-white/10"></div><div class="absolute -left-10 -bottom-24 w-72 h-72 rounded-full bg-black/10"></div>
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-[1fr_auto] gap-8 items-center reveal">
+    <div><h2 class="font-display text-3xl lg:text-4xl font-bold">Let's talk about your building</h2><div class="accent-divider"></div><p class="mt-3 opacity-85 text-lg max-w-xl">New home, renovation, interiors or change of use. Call, WhatsApp or email Edlyn.</p></div>
+    <div class="flex flex-wrap gap-3"><a href="tel:+27842512627" class="btn inline-flex items-center gap-3 px-7 py-4 rounded-full bg-white text-slate-900 font-semibold shadow-lg"><i class="fa-solid fa-phone text-primary-600"></i>084 251 2627</a><a href="tel:+27163642034" class="btn inline-flex items-center gap-3 px-7 py-4 rounded-full bg-white text-slate-900 font-semibold shadow-lg"><i class="fa-solid fa-phone text-primary-600"></i>016 364 2034</a><a href="https://wa.me/27842512627" class="btn inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#25D366] text-white font-semibold shadow-lg"><i class="fa-brands fa-whatsapp text-xl"></i>WhatsApp us</a><a href="mailto:edlyn@corazon.co.za" class="btn inline-flex items-center gap-3 px-7 py-4 rounded-full border-2 border-current font-semibold"><i class="fa-solid fa-envelope"></i>Email us</a></div>
+  </div>
+</section>
+<section id="contact" class="py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="reveal max-w-2xl"><div class="section-badge"><i class="fa-solid fa-compass-drafting text-[11px]"></i>Contact</div>
+      <h2 class="mt-3 font-display text-4xl lg:text-5xl font-semibold leading-tight">Let's design something together</h2><div class="accent-divider"></div></div>
+    <div class="mt-14 grid lg:grid-cols-3 gap-5">
+      <div class="reveal r1 bg-white rounded-3xl p-7 border border-stone"><h3 class="font-display text-2xl font-semibold">Head office · Johannesburg</h3><a href="tel:+27842512627" class="mt-5 flex gap-3 hover:text-primary-600"><i class="fa-solid fa-phone text-primary-500 mt-1"></i>084 251 2627</a><a href="mailto:edlyn@corazon.co.za" class="mt-2 flex gap-3 hover:text-primary-600 break-all"><i class="fa-solid fa-envelope text-primary-500 mt-1"></i>edlyn@corazon.co.za</a><p class="mt-2 flex gap-3 text-char-800/70"><i class="fa-solid fa-location-dot text-primary-500 mt-1"></i>Glenny Crescent, Lonehill, Gauteng, 2191</p><p class="mt-2 flex gap-3 text-char-800/70"><i class="fa-solid fa-fax text-primary-500 mt-1"></i>Fax to email 086 646 4569</p></div><div class="reveal r2 bg-white rounded-3xl p-7 border border-stone"><h3 class="font-display text-2xl font-semibold">Meyerton</h3><a href="tel:+27163642034" class="mt-5 flex gap-3 hover:text-primary-600"><i class="fa-solid fa-phone text-primary-500 mt-1"></i>016 364 2034</a><a href="mailto:hector@corazon.co.za" class="mt-2 flex gap-3 hover:text-primary-600 break-all"><i class="fa-solid fa-envelope text-primary-500 mt-1"></i>hector@corazon.co.za</a><p class="mt-2 flex gap-3 text-char-800/70"><i class="fa-solid fa-location-dot text-primary-500 mt-1"></i>44 Oranjerivier Street, Meyerton, 1963</p></div><div class="reveal r3 bg-white rounded-3xl p-7 border border-stone"><h3 class="font-display text-2xl font-semibold">Auckland, New Zealand</h3><a href="tel:+64211528951" class="mt-5 flex gap-3 hover:text-primary-600"><i class="fa-solid fa-phone text-primary-500 mt-1"></i>+64 21 152 8951</a><a href="mailto:maxine@corazon.co.za" class="mt-2 flex gap-3 hover:text-primary-600 break-all"><i class="fa-solid fa-envelope text-primary-500 mt-1"></i>maxine@corazon.co.za</a><p class="mt-2 flex gap-3 text-char-800/70"><i class="fa-solid fa-location-dot text-primary-500 mt-1"></i>Unit 2, 85 Victoria Road, Papatoetoe, Auckland 2025</p></div>
+    </div>
+    <div class="reveal mt-10 grid lg:grid-cols-[1fr_1.4fr] gap-10 bg-white rounded-3xl p-8 lg:p-12 border border-stone">
+      <div><h3 class="font-display text-3xl font-semibold">Tell us about your project</h3><p class="mt-4 text-char-800/70 text-lg">A new home, a renovation or a change of use, share a few details and Edlyn will be in touch.</p></div>
+      <form id="contactForm" data-t="0" data-to="edlyn@corazon.co.za" class="space-y-4">
+  <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label><div class="grid sm:grid-cols-2 gap-4"><label class="block"><span class="text-sm font-medium text-slate-600">Your name</span><input id="name" name="name" type="text" required autocomplete="name" class="mt-1.5 w-full rounded-xl border px-4 py-3 bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-400"></label><label class="block"><span class="text-sm font-medium text-slate-600">Email</span><input id="email" name="email" type="email" required autocomplete="email" class="mt-1.5 w-full rounded-xl border px-4 py-3 bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-400"></label></div>
+  <label class="block"><span class="text-sm font-medium text-slate-600">Phone (optional)</span><input id="phone" name="phone" type="tel"  autocomplete="tel" class="mt-1.5 w-full rounded-xl border px-4 py-3 bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-400"></label>
+  <label class="block"><span class="text-sm font-medium text-slate-600">How can we help?</span>
+  <textarea id="message" name="message" rows="5" required class="mt-1.5 w-full rounded-xl border px-4 py-3 bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-400"></textarea></label>
+  <button class="btn w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold bg-primary-500 hover:bg-primary-600 text-white">Send message <i class="fa-solid fa-arrow-right ml-2"></i></button>
+  <p id="formNote" class="hidden text-sm text-slate-600"></p>
+</form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="bg-white"><iframe title="Map: Glenny Crescent, Lonehill, Gauteng, 2191" src="https://www.google.com/maps?q=Glenny%20Crescent%2C%20Lonehill%2C%20Gauteng%2C%202191&output=embed" class="block w-full h-80 border-0 grayscale-[30%]" loading="lazy"></iframe></section>
+<footer class="bg-char-900 text-white/60 py-12">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row gap-6 justify-between">
+    <div><p class="font-display text-white text-2xl">Design Corazon</p><p class="mt-2">Passionate, creative and involved architectural services since 2009.</p></div>
+    <p class="md:text-right">Lonehill · Meyerton · Auckland</p>
+  </div>
+  <p class="max-w-7xl mx-auto px-5 lg:px-8 mt-10 pt-6 border-t border-white/10 text-sm">© 2026 Design Corazon (DC Architects). All rights reserved. <span class="opacity-70">· Website by <a href="https://vantagepc.co.za" class="underline hover:opacity-100">Vantage Point Consulting</a></span></p>
+</footer>
+
+<script>
+window.__t0 = Date.now();
+{
+  const nav = document.getElementById('nav');
+  const solid = ['bg-char-900/95'];
+  const onScroll = () => { const s = window.scrollY > 40; nav.classList.toggle('scrolled', s); nav.classList.toggle('py-5', !s); nav.classList.toggle('py-3', s); solid.forEach(k => nav.classList.toggle(k, s)); };
+  addEventListener('scroll', onScroll, { passive:true }); onScroll();
+  const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', () => { const open = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', open); solid.forEach(k => nav.classList.add(k)); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', false); }));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const end = +el.dataset.count, dec = (el.dataset.count.split('.')[1] || '').length;
+    const run = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; run.disconnect(); const t0 = performance.now();
+      const step = t => { const p = Math.min(1, (t - t0) / 1600); el.textContent = (end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US', { minimumFractionDigits:dec, maximumFractionDigits:dec }); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); }); run.observe(el); });
+  const form = document.getElementById('contactForm');
+  if (form) form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(form), to = form.dataset.to;
+    if (f.get('website') || Date.now() - window.__t0 < 3000) return;  // honeypot + time check
+    const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone') || ''}\n\n${f.get('message')}`;
+    const href = `mailto:${to}?subject=${encodeURIComponent('Website enquiry from ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+    const note = document.getElementById('formNote');
+    note.innerHTML = `Thanks, ${String(f.get('name')).replace(/[<>&"]/g,'')}. Your email app should open with the message ready to send. If it doesn't, write to <a class="underline" href="${href}">${to}</a>.`;
+    note.classList.remove('hidden');
+    try { location.href = href; } catch (_) {}
+  });
+}
+</script>
+
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs><linearGradient id="ringgrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e47f86"/><stop offset="1" stop-color="#b3262f"/></linearGradient></defs></svg>
+<script>{ const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1)'; e.target.style.strokeDashoffset = 0; ro.unobserve(e.target); } }), { threshold:.4 }); document.querySelectorAll('.ring-val').forEach(r => ro.observe(r)); }</script>
+
+<a id="wa-float" href="https://wa.me/27842512627?text=Hi%20Design%20Corazon%2C%20I%27d%20like%20to%20discuss%20a%20project." aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button id="to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div id="chatbot-label" role="button" tabindex="0">Chat to us</div>
+<button id="chatbot-btn" aria-label="Chat with Design Corazon"><i class="fa-solid fa-comment-dots" id="chat-ico"></i></button>
+<div id="chatbot-window" role="dialog" aria-label="Chat">
+  <div id="chat-header"><div><p class="font-semibold"><span class="inline-block w-2 h-2 rounded-full bg-green-400 mr-2"></span>Design Corazon</p><p class="text-xs opacity-80">Instant answers about our services</p></div><button id="chat-close" aria-label="Close chat" class="w-9 h-9 grid place-items-center"><i class="fa-solid fa-xmark"></i></button></div>
+  <div id="chat-messages"><div class="chat-msg chat-bot">Hi! Ask me about Design Corazon's architecture, interiors and project management services, our projects or our offices.</div></div>
+  <div id="chat-quick"><button class="chat-chip" data-q="What services do you offer?">Services</button><button class="chat-chip" data-q="What projects have you done?">Projects</button><button class="chat-chip" data-q="Where are you based?">Offices</button><button class="chat-chip" data-q="How do I contact you?">Contact</button></div>
+  <div id="chat-input-row"><input id="chat-input" type="text" placeholder="Type your question..." aria-label="Your question"><button id="chat-send" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button></div>
+</div>
+<script>
+{
+  // Parallax that also moves on phones (background-attachment:fixed does nothing on iOS/Android).
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero-bg'), bands = [...document.querySelectorAll('.parallax-band')];
+  const px = () => {
+    if (still) return;
+    const y = scrollY, vh = innerHeight;
+    if (hero && y < vh * 1.5) hero.style.transform = `translate3d(0,${y * 0.35}px,0)`;
+    bands.forEach(b => { const r = b.parentElement.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) b.style.transform = `translate3d(0,${(r.top + r.height / 2 - vh / 2) * -0.25}px,0)`; });
+  };
+  addEventListener('scroll', () => requestAnimationFrame(px), { passive:true }); px();
+  const top = document.getElementById('to-top');
+  addEventListener('scroll', () => top.classList.toggle('show', scrollY > 600), { passive:true });
+  top.addEventListener('click', () => scrollTo({ top:0, behavior:'smooth' }));
+  // Chatbot: keyword knowledge base built only from the client's own published content.
+  const KB = [{"k": ["service", "services", "offer", "do", "architecture", "architect", "interior", "design"], "a": "We offer architectural services, interior d\u00e9cor & design, restoration & refurbishment, project management, turnkey services, space management & planning and change of use."}, {"k": ["project", "projects", "house", "houses", "work", "portfolio", "hospital"], "a": "Recent homes include House Subramanien (Waterfall Village Estate), House Isseri (Umhlanga), House deBeer (Serengeti Golf Estate) and House Lesiba (Linden). We've also converted buildings into sub-acute hospitals for Circle Health Care."}, {"k": ["turnkey", "manage", "management", "build", "building"], "a": "We can take a project from first sketch to handover as a turnkey service, and we stay involved on site through project management."}, {"k": ["change", "conversion", "convert", "rezoning"], "a": "Change of use is one of our services, including converting office blocks, day clinics and industrial buildings to healthcare."}, {"k": ["where", "office", "offices", "based", "location", "auckland", "meyerton", "lonehill"], "a": "Head office is in Lonehill, Johannesburg, with offices in Meyerton and Auckland, New Zealand."}, {"k": ["who", "about", "edlyn", "director", "history", "corazon"], "a": "Design Corazon has offered passionate, creative and involved architectural services since June 2009. It is directed by Edlyn Natalie Thomas."}, {"k": ["contact", "phone", "call", "email", "quote", "price", "cost"], "a": "Call 084 251 2627 or email <a href=\"mailto:edlyn@corazon.co.za\">edlyn@corazon.co.za</a>. Meyerton: 016 364 2034, <a href=\"mailto:hector@corazon.co.za\">hector@corazon.co.za</a>."}], FALLBACK = "Edlyn can help with that. Call 084 251 2627 or email <a href=\"mailto:edlyn@corazon.co.za\">edlyn@corazon.co.za</a>.";
+  const win = document.getElementById('chatbot-window'), msgs = document.getElementById('chat-messages'), inp = document.getElementById('chat-input');
+  const toggle = open => { win.classList.toggle('open', open); document.body.classList.toggle('chat-open', open); document.getElementById('chatbot-label').style.display = open ? 'none' : ''; if (open) inp.focus(); };
+  document.getElementById('chatbot-btn').onclick = () => toggle(!win.classList.contains('open'));
+  document.getElementById('chatbot-label').onclick = () => toggle(true);
+  document.getElementById('chat-close').onclick = () => toggle(false);
+  const add = (who, text) => { const d = document.createElement('div'); d.className = 'chat-msg chat-' + who; if (who === 'user') d.textContent = text; else d.innerHTML = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; };
+  const answer = q => { const w = q.toLowerCase().split(/\W+/).filter(Boolean); let best = null, s = 0;
+    KB.forEach(k => { let n = 0; k.k.forEach(key => w.forEach(x => { if (x === key || (key.length > 3 && x.startsWith(key))) n += 2; })); if (n > s) { s = n; best = k; } });
+    return best ? best.a : FALLBACK; };
+  const send = q => { q = (q || inp.value).trim(); if (!q) return; add('user', q); inp.value = ''; setTimeout(() => add('bot', answer(q)), 500); };
+  document.getElementById('chat-send').onclick = () => send();
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+  document.querySelectorAll('.chat-chip').forEach(b => b.onclick = () => send(b.dataset.q));
+}
+</script>
+</body>
+</html>
